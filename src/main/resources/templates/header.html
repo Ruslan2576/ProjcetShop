@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+<div th:fragment="header" class="header">
+
+    <a class="header-logo" th:href="@{/goods}">Shop</a>
+
+    <nav class="header-nav" th:unless="${authName == 'anonymousUser'}">
+        <a th:href="@{/goods}"
+           th:classappend="${currentPath == '/goods' or currentPath == '/show-details'} ? 'active'">Главная</a>
+        <a th:href="@{/basket}"
+           th:classappend="${currentPath == '/basket'} ? 'active'">Корзина</a>
+        <a th:href="@{/orders}"
+           th:classappend="${currentPath == '/orders'} ? 'active'">Мои заказы</a>
+        <a th:if="${role == 'ADMIN'}" th:href="@{/admin}" th:classappend="${currentPath == '/admin'} ? 'active'">Админ панель</a>
+    </nav>
+
+    <div class="header-user">
+        <a class="header-login" th:if="${authName == 'anonymousUser'}"
+           th:href="@{/login(redirect=${currentUrl})}">
+            Вход и регистрация
+        </a>
+
+        <th:block th:unless="${authName == 'anonymousUser'}">
+            <span class="header-username" th:text="${authName}"></span>
+            <form th:action="@{/logout}" method="post" class="header-logout">
+                <button type="submit">Выйти</button>
+            </form>
+        </th:block>
+    </div>
+
+</div>
+</body>
+</html>

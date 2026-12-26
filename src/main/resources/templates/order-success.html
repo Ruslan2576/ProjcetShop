@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ оформлен</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+
+<div class="success-page">
+    <div class="success-card">
+        <div class="success-icon">✓</div>
+        <h2>Спасибо за заказ!</h2>
+        <p>Мы свяжемся с вами в ближайшее время для подтверждения.</p>
+        <div class="success-actions">
+            <a class="btn-primary" th:href="@{/goods}">Вернуться к товарам</a>
+            <a class="btn-outline" th:href="@{/orders}">Мои заказы</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

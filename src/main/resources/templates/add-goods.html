@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить товар</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+
+<div class="form-page">
+    <h2 class="form-title">Новое объявление</h2>
+
+    <div class="form-card">
+        <form th:action="@{/add-goods}" method="post" enctype="multipart/form-data">
+
+            <label for="title">Название
+                <input type="text" id="title" name="title" required placeholder="Например, Велосипед горный">
+            </label>
+
+            <label for="price">Цена, руб
+                <input type="number" id="price" name="price" step="0.01" required placeholder="0.00">
+            </label>
+
+            <label for="description">Описание
+                <textarea id="description" name="description" rows="6" placeholder="Расскажите о товаре..."></textarea>
+            </label>
+
+            <label for="category">Категория
+                <select name="categoryId" id="category" required>
+                    <option th:each="c : ${categories}"
+                            th:value="${c.id}"
+                            th:text="${c.name}">
+                    </option>
+                </select>
+            </label>
+
+            <label for="photos">Фото
+                <input type="file" id="photos" name="photos" multiple accept="image/*">
+            </label>
+
+            <input type="hidden" name="page" th:value="${goodsFilter.page}">
+            <input type="hidden" name="size" th:value="${goodsFilter.size}">
+            <input type="hidden" name="category" th:value="${goodsFilter.category}">
+            <input type="hidden" name="sortBy" th:value="${goodsFilter.sortBy}">
+
+            <button type="submit" class="form-submit">Опубликовать</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body class="auth-page">
+
+<div class="auth-card">
+    <h2 class="auth-title">Вход</h2>
+    <p th:if="${param.resetSuccess}" class="success-message">
+        Пароль успешно изменён. Войдите с новым паролем.
+    </p>
+
+    <form th:action="@{/login}" method="post">
+        <label for="username">Имя пользователя
+            <input type="text" id="username" name="username" required>
+        </label>
+
+        <label for="password">Пароль
+            <input type="password" id="password" name="password" required>
+        </label>
+
+        <button type="submit" class="auth-submit">Войти</button>
+
+        <input type="hidden" name="redirect" th:value="${param.redirect}">
+
+        <p th:if="${param.error}" class="login-error">Неверное имя или пароль</p>
+    </form>
+
+    <div class="auth-links">
+        <a th:href="@{/forgot-password}">Забыли пароль?</a>
+        <a th:href="@{/registration}">Регистрация</a>
+    </div>
+</div>
+
+</body>
+</html>

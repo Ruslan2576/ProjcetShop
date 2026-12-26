@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body class="auth-page">
+
+<div class="auth-card">
+    <h2 class="auth-title">Регистрация</h2>
+
+    <form th:action="@{/create-user}" method="post" th:object="${user}">
+
+        <label for="username">Имя пользователя
+            <input id="username" type="text" th:field="*{username}" required>
+        </label>
+        <p class="field-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></p>
+
+        <label for="password">Пароль
+            <input id="password" type="password" th:field="*{password}" minlength="6" required>
+        </label>
+        <p class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+
+        <label for="confirmPassword">Подтвердите пароль
+            <input id="confirmPassword" type="password" th:field="*{confirmPassword}" required>
+        </label>
+        <p class="field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></p>
+
+        <label for="email">Электронная почта
+            <input id="email" type="email" th:field="*{email}" required placeholder="you@example.com">
+        </label>
+        <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+
+        <button type="submit" class="auth-submit">Зарегистрироваться</button>
+    </form>
+
+    <div class="auth-links">
+        <a th:href="@{/login}">← Вернуться к входу</a>
+    </div>
+</div>
+
+</body>
+</html>

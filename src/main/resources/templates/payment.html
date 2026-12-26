@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Оплата</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+
+<div class="form-page">
+    <h2 class="form-title">Оплата заказа</h2>
+
+    <div class="form-card">
+        <p class="payment-total">
+            Сумма к оплате: <strong
+                th:text="|${#numbers.formatDecimal(total, 1, 'WHITESPACE', 2, 'POINT')} руб|"></strong>
+        </p>
+
+
+        <form th:action="@{/payment}" method="post" th:object="${payment}">
+            <label for="cardNumber">Номер карты
+                <input type="text" id="cardNumber" th:field="*{cardNumber}"
+                       placeholder="0000 0000 0000 0000"
+                       maxlength="19" inputmode="numeric">
+            </label>
+            <p class="field-error" th:if="${#fields.hasErrors('cardNumber')}" th:errors="*{cardNumber}"></p>
+
+            <div class="payment-row">
+                <label for="expiry">Срок действия
+                    <input type="text" id="expiry" th:field="*{expiry}"
+                           placeholder="MM/YY" maxlength="5" required>
+                </label>
+
+                <label for="cvv">CVV
+                    <input type="password" id="cvv" th:field="*{cvv}"
+                           placeholder="***" maxlength="3" inputmode="numeric" required>
+                </label>
+            </div>
+            <p class="field-error" th:if="${#fields.hasErrors('expiry')}" th:errors="*{expiry}"></p>
+            <p class="field-error" th:if="${#fields.hasErrors('cvv')}" th:errors="*{cvv}"></p>
+
+
+            <label for="cardHolder">Имя владельца
+                <input type="text" id="cardHolder" th:field="*{cardHolder}"
+                       placeholder="IVAN IVANOV" required>
+            </label>
+            <p class="field-error" th:if="${#fields.hasErrors('cardHolder')}" th:errors="*{cardHolder}"></p>
+
+            <button type="submit" class="form-submit">Оплатить</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

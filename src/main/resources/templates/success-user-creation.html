@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация завершена</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<div class="success-page">
+    <div class="success-card">
+        <div class="success-icon">✓</div>
+        <h2>Регистрация завершена!</h2>
+        <p>
+            Добро пожаловать, <strong th:text="${username}"></strong>!
+            Теперь вы можете войти в аккаунт.
+        </p>
+        <div class="success-actions">
+            <a class="btn-primary" th:href="@{/login}">Войти</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+
+<!-- Категории -->
+<div class="categories-bar">
+    <a th:href="@{/goods(sortBy=${sortBy}, page=${currentPage}, size=${size})}"
+       th:classappend="${selectedCategory == null} ? 'active'">Все товары</a>
+    <a th:each="c : ${categories}"
+       th:href="@{/goods(category=${c.name}, sortBy=${sortBy}, page=${currentPage}, size=${size})}"
+       th:text="${c.name}"
+       th:classappend="${selectedCategory == c.name} ? 'active'"></a>
+</div>
+
+<!-- Панель управления -->
+<div class="controls-bar">
+    <form class="search-bar" th:action="@{/goods}" method="get">
+        <input type="text" name="query" id="query" th:value="${query}" placeholder="🔎 Поиск товара">
+        <button type="submit">Найти</button>
+        <input type="hidden" name="category" th:value="${selectedCategory}">
+        <input type="hidden" name="size" th:value="${size}">
+        <input type="hidden" name="sortBy" th:value="${sortBy}">
+    </form>
+
+    <form class="sort-bar" th:action="@{/goods}" method="get">
+        <label for="sort">Сортировка</label>
+        <select name="sortBy" id="sort" onchange="this.form.submit()">
+            <option value="id" th:selected="${sortBy == 'id'}">По умолчанию</option>
+            <option value="title" th:selected="${sortBy == 'title'}">По названию</option>
+            <option value="price" th:selected="${sortBy == 'price'}">По цене</option>
+        </select>
+        <input type="hidden" name="category" th:value="${selectedCategory}">
+        <input type="hidden" name="size" th:value="${size}">
+        <input type="hidden" name="query" th:value="${query}">
+        <input type="hidden" name="page" th:value="${currentPage}">
+    </form>
+
+    <form class="size-bar" th:action="@{/goods}">
+        <label for="size">На странице</label>
+        <select name="size" id="size" onchange="this.form.submit()">
+            <option th:value="5" th:selected="${size == 5}">5</option>
+            <option th:value="10" th:selected="${size == 10}">10</option>
+            <option th:value="20" th:selected="${size == 20}">20</option>
+            <option th:value="40" th:selected="${size == 40}">40</option>
+            <option th:value="100" th:selected="${size == 100}">100</option>
+        </select>
+        <input type="hidden" name="sortBy" th:value="${sortBy}">
+        <input type="hidden" name="query" th:value="${query}">
+        <input type="hidden" name="category" th:value="${selectedCategory}">
+    </form>
+</div>
+
+<!-- Товары -->
+<div class="wrapper">
+    <div class="card" th:each="g : ${goods}">
+        <div class="card-image">
+            <img th:if="${!#lists.isEmpty(g.photos)}" th:src="${g.photos.get(0).photoPath}" alt="Фото">
+            <p th:if="${#lists.isEmpty(g.photos)}" class="no-photo-card">Фото нет</p>
+        </div>
+
+        <h3 th:text="${g.title}"></h3>
+        <p class="price" th:text="|${g.price} руб|"></p>
+
+        <div class="card-actions">
+            <a class="btn-details"
+               th:href="@{/show-details(id=${g.id}, sortBy=${sortBy}, category=${selectedCategory}, page=${currentPage}, size=${size})}">
+                Подробнее
+            </a>
+            <form th:action="@{/basket/add(id=${g.id}, sortBy=${sortBy}, category=${selectedCategory}, page=${currentPage}, size=${size})}"
+                  method="post" class="add-to-basket">
+                <button type="submit">В корзину</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Пагинация -->
+<nav class="pagination" th:if="${totalPages > 0}">
+    <ul>
+        <li>
+            <a th:classappend="${currentPage == 0} ? 'disabled'"
+               th:href="@{/goods(page=${currentPage - 1}, size=${size}, sortBy=${sortBy}, query=${query}, category=${selectedCategory})}">
+                ←
+            </a>
+        </li>
+        <li th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+            <a th:classappend="${i == currentPage} ? 'active'"
+               th:href="@{/goods(page=${i}, size=${size}, sortBy=${sortBy}, query=${query}, category=${selectedCategory})}"
+               th:text="${i + 1}"></a>
+        </li>
+        <li>
+            <a th:classappend="${currentPage == totalPages - 1} ? 'disabled'"
+               th:href="@{/goods(page=${currentPage + 1}, size=${size}, sortBy=${sortBy}, query=${query}, category=${selectedCategory})}">
+                →
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<!-- Плавающая кнопка -->
+<a class="fab-create" th:href="@{/create(sortBy=${sortBy}, category=${selectedCategory}, page=${currentPage}, size=${size})}">
+    + Разместить
+</a>
+
+</body>
+</html>

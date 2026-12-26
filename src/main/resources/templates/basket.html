@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+
+<h2 class="page-title">Корзина</h2>
+
+<div class="empty-state" th:if="${basket == null or #lists.isEmpty(basket.items)}">
+    <p>Корзина пуста</p>
+    <a class="btn-primary" th:href="@{/goods}">Перейти в каталог</a>
+</div>
+
+<div class="basket-list" th:if="${basket != null and !#lists.isEmpty(basket.items)}">
+    <div class="basket-item" th:each="item : ${basket.items}">
+
+        <img class="basket-item-img"
+             th:if="${!#lists.isEmpty(item.goods.photos)}"
+             th:src="${item.goods.photos.get(0).photoPath}" alt="Фото">
+        <div class="basket-item-img no-photo-card" th:if="${#lists.isEmpty(item.goods.photos)}">Фото нет</div>
+
+        <div class="basket-item-info">
+            <a class="basket-item-title"
+               th:href="@{/show-details(id=${item.goods.id})}"
+               th:text="${item.goods.title}"></a>
+            <p class="basket-item-price"
+               th:text="|${#numbers.formatDecimal(item.goods.price, 1, 'WHITESPACE', 2, 'POINT')} руб|"></p>
+        </div>
+
+        <form th:action="@{/basket/update/{goodsId}(goodsId=${item.goods.id})}"
+              method="post" class="basket-qty">
+            <input type="number" name="quantity" th:value="${item.quantity}" min="1"
+                   oninput="this.form.submit()">
+        </form>
+
+        <form th:action="@{/basket/remove/{goodsId}(goodsId=${item.goods.id})}"
+              method="post" class="basket-remove">
+            <button type="submit" title="Удалить">✕</button>
+        </form>
+
+    </div>
+
+    <div class="basket-summary">
+        <div class="basket-total">
+            <span>Итого</span>
+            <strong th:text="|${#numbers.formatDecimal(total, 1, 'WHITESPACE', 2, 'POINT')} руб|"></strong>
+        </div>
+
+        <a class="checkout-btn" th:href="@{/payment}">Оплатить</a>
+    </div>
+</div>
+
+</body>
+</html>

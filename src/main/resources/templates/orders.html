@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои заказы</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+
+<h2 class="page-title">Мои заказы</h2>
+
+<div class="empty-state" th:if="${#lists.isEmpty(orders)}">
+    <p>Заказов пока нет</p>
+    <a class="btn-primary" th:href="@{/goods}">Перейти в каталог</a>
+</div>
+
+<div class="order-list" th:if="${!#lists.isEmpty(orders)}">
+    <div class="order-card" th:each="order : ${orders}">
+
+        <div class="order-header">
+            <span class="order-number">Заказ №<strong th:text="${order.id}"></strong></span>
+            <span class="order-date" th:text="${#temporals.format(order.createdAt, 'dd.MM.yyyy HH:mm')}"></span>
+            <span class="order-status" th:text="${order.status}"></span>
+        </div>
+
+        <div class="order-items">
+            <div class="order-item" th:each="item : ${order.items}">
+                <img class="order-item-img"
+                     th:if="${!#lists.isEmpty(item.goods.photos)}"
+                     th:src="${item.goods.photos.get(0).photoPath}"
+                     alt="Фото">
+                <div class="order-item-img no-photo-card" th:if="${#lists.isEmpty(item.goods.photos)}">Фото нет</div>
+
+                <div class="order-item-info">
+                    <p class="order-item-title" th:text="${item.goods.title}"></p>
+                    <p class="order-item-meta"
+                       th:text="|${item.quantity} × ${#numbers.formatDecimal(item.price, 1, 'WHITESPACE', 2, 'POINT')} руб|"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="order-total">
+            <span>Итого</span>
+            <strong th:text="|${#numbers.formatDecimal(order.total, 1, 'WHITESPACE', 2, 'POINT')} руб|"></strong>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

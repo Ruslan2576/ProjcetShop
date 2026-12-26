@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Админ-панель</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+
+<h2 class="page-title">Админ-панель</h2>
+
+<div class="admin-actions">
+    <a class="btn-primary" th:href="@{/create}">+ Добавить товар</a>
+</div>
+
+<div class="empty-state" th:if="${#lists.isEmpty(goods)}">
+    <p>Товаров пока нет</p>
+</div>
+
+<div class="admin-list" th:if="${!#lists.isEmpty(goods)}">
+    <div class="admin-item" th:each="g : ${goods}">
+
+        <img class="admin-item-img"
+             th:if="${!#lists.isEmpty(g.photos)}"
+             th:src="${g.photos.get(0).photoPath}" alt="Фото">
+        <div class="admin-item-img no-photo-card" th:if="${#lists.isEmpty(g.photos)}">Фото нет</div>
+
+        <div class="admin-item-info">
+            <a class="admin-item-title"
+               th:href="@{/show-details(id=${g.id})}"
+               th:text="${g.title}"></a>
+            <p class="admin-item-meta"
+               th:text="|${#numbers.formatDecimal(g.price, 1, 'WHITESPACE', 2, 'POINT')} руб|"></p>
+        </div>
+
+        <form th:action="@{/admin/delete/{id}(id=${g.id})}" method="post"
+              onsubmit="return confirm('Удалить товар «' + this.dataset.title + '»?');"
+              th:data-title="${g.title}"
+              class="admin-delete">
+            <button type="submit">Удалить</button>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

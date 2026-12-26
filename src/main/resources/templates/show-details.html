@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Карточка товара</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+
+<body>
+<div th:replace="~{/header :: header}"></div>
+
+<div class="product-page">
+
+    <!-- Галерея -->
+    <div class="product-gallery">
+        <img id="mainPhoto"
+             th:if="${!#lists.isEmpty(goods.photos)}"
+             th:src="${goods.photos.get(0).photoPath}"
+             th:alt="${goods.title}">
+
+        <div class="thumbs" th:if="${!#lists.isEmpty(goods.photos)}">
+            <img th:each="p, iter : ${goods.photos}"
+                 th:src="${p.photoPath}"
+                 th:alt="${goods.title}"
+                 th:data-index="${iter.index}"
+                 class="thumb"
+                 onclick="selectPhoto(this)">
+        </div>
+
+        <div class="no-photo-card" th:if="${#lists.isEmpty(goods.photos)}">Фото нет</div>
+    </div>
+
+    <!-- Информация -->
+    <div class="product-info">
+        <h1 th:text="${goods.title}"></h1>
+        <p class="product-price"
+           th:text="|${#numbers.formatDecimal(goods.price, 1, 'WHITESPACE', 2, 'POINT')} руб|"></p>
+
+        <form th:action="@{/basket/add(id=${goods.id}, sortBy=${sortBy}, category=${selectedCategory}, page=${currentPage}, size=${size})}"
+              method="post" class="product-add-to-basket">
+            <button type="submit" class="btn-primary">Добавить в корзину</button>
+        </form>
+
+        <a class="btn-outline"
+           th:href="@{/goods(page=${currentPage}, size=${size}, category=${selectedCategory}, sortBy=${sortBy})}">
+            ← Вернуться в каталог
+        </a>
+    </div>
+
+</div>
+
+<!-- Описание -->
+<div class="product-description">
+    <h3>Описание</h3>
+    <p th:text="${goods.description}"></p>
+</div>
+
+<script src="/js/show-details.js"></script>
+</body>
+</html>
